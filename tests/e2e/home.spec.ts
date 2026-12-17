@@ -25,7 +25,7 @@ test.describe("home — El Boticario de Pepe", () => {
       "la-botica",
       "el-catalogo",
       "el-gabinete",
-      "las-ediciones",
+      "el-inventario",
       "el-club",
     ]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
@@ -34,6 +34,70 @@ test.describe("home — El Boticario de Pepe", () => {
 
     await expect(page.locator("footer.colophon")).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  test("Capítulo II muestra una poción mediana, una chica y una grande", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator("#el-catalogo");
+    await expect(section.locator(".product-plate")).toHaveCount(3);
+    await expect(
+      section.getByRole("heading", { name: "Dragon's Breath" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Phoenix Ashes" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Love Potion" }),
+    ).toBeVisible();
+    await expect(section.getByText("Poción mediana")).toBeVisible();
+    await expect(section.getByText("Poción pequeña")).toBeVisible();
+    await expect(section.getByText("Poción grande")).toBeVisible();
+    await expect(section.locator(".product-plate").first()).toHaveClass(/tall/);
+  });
+
+  test("Capítulo IV — El inventario filtra por tamaño y kits", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator("#el-inventario");
+    await expect(section.locator("h2")).toContainText("estante");
+
+    const tabs = section.locator(".filter-btn");
+    await expect(tabs).toHaveCount(5);
+    const cards = section.locator(".product-plate");
+    const count = section.locator(".filter-count");
+
+    await expect(cards).toHaveCount(9);
+    await expect(count).toContainText("9 piezas");
+
+    const cases: Array<[string, number]> = [
+      ["Chicas", 1],
+      ["Medianas", 4],
+      ["Grandes", 2],
+      ["Kits", 2],
+      ["Todas", 9],
+    ];
+    for (const [label, expected] of cases) {
+      const tab = tabs.filter({ hasText: label });
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-pressed", "true");
+      await expect(cards).toHaveCount(expected);
+      await expect(count).toContainText(
+        `${expected} ${expected === 1 ? "pieza" : "piezas"}`,
+      );
+    }
+
+    await tabs.filter({ hasText: "Chicas" }).click();
+    await expect(section.getByRole("heading", { name: "Phoenix Ashes" })).toBeVisible();
+    await tabs.filter({ hasText: "Kits" }).click();
+    await expect(
+      section.getByRole("heading", { name: "Elixir Bathblood" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Set of Many" }),
+    ).toBeVisible();
   });
 
   test("las partículas del hero están detrás del contenido y no interceptan clics", async ({

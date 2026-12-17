@@ -160,6 +160,16 @@ export const homeSets: Product[] = products.filter(
   (product) => product.category === "set",
 );
 
+/**
+ * Trío del capítulo II de la home: una poción de cada tamaño individual.
+ * La mediana abre la grilla como placa alta; la chica y la grande la acompañan.
+ */
+export const homeShowcase: Product[] = [
+  getProduct("dragons-breath"),
+  getProduct("phoenix-ashes"),
+  getProduct("love-potion"),
+].filter((product): product is Product => Boolean(product));
+
 export const singles: Product[] = products.filter(
   (product) => product.category === "single",
 );

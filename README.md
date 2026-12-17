@@ -38,7 +38,7 @@ Los E2E levantan `npm run start -- -p 3210` (si `CI=1` no reutilizan un server p
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Masthead, hero (frontispicio con partículas y SVG propio del gabinete), guardas, capítulos I–V (manifiesto, catálogo en placas, ledger, ediciones, club con bookplate) y colofón |
+| `/` | Masthead, hero (frontispicio con partículas y SVG propio del gabinete), guardas, capítulos I–V (manifiesto, catálogo en placas con una poción chica, una mediana y una grande, ledger, inventario filtrable, club con bookplate) y colofón |
 | `/catalogo` | Los 9 productos en placas con filtro cliente Todas / Individuales / Sets |
 | `/catalogo/[slug]` | Ficha de producto con precio, descripción, ficha técnica (PENDIENTE en materiales/medidas/stock) y agregar al carrito; `generateStaticParams` para los 9 slugs |
 | `/carrito` | Carrito completo con cantidades, quitar, subtotal y CTA a checkout |

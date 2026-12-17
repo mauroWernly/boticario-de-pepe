@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 
 import { ProductCard } from "@/components/shop/product-card";
 import { SectionHead } from "@/components/site/section-head";
-import { featuredProduct, homeSets } from "@/lib/products";
+import { homeShowcase } from "@/lib/products";
 
 /**
- * Capítulo II — El catálogo de la home: 1 placa alta (Dragon's Breath),
- * 2 placas simples (los sets reales, con placeholder de imagen) y 1 placa
- * ancha para pedidos a medida. Sin partículas.
+ * Capítulo II — El catálogo de la home: una poción mediana como placa alta
+ * (Dragon's Breath), una chica (Phoenix Ashes) y una grande (Love Potion),
+ * más 1 placa ancha para pedidos a medida. Sin partículas.
  */
 export function ProductPlates() {
   return (
@@ -25,12 +25,13 @@ export function ProductPlates() {
           id="titulo-catalogo"
         />
         <div className="plates" data-plates>
-          <ProductCard product={featuredProduct} index={0} tall priority />
-          {homeSets.map((product, index) => (
+          {homeShowcase.map((product, index) => (
             <ProductCard
               key={product.slug}
               product={product}
-              index={index + 1}
+              index={index}
+              tall={index === 0}
+              priority={index === 0}
             />
           ))}
           <article

@@ -1,5 +1,5 @@
 import { BookplateForm } from "@/components/site/bookplate-form";
-import { Editions } from "@/components/site/editions";
+import { Inventory } from "@/components/site/inventory";
 import { Endpaper } from "@/components/site/endpaper";
 import { Hero } from "@/components/site/hero";
 import { Ledger } from "@/components/site/ledger";
@@ -15,7 +15,7 @@ export default function HomePage() {
         <Manifesto />
         <ProductPlates />
         <Ledger />
-        <Editions />
+        <Inventory />
         <section
           id="el-club"
           className="ch"

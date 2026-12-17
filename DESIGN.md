@@ -38,7 +38,7 @@ Sí se respetan: foco visible, contraste, sin overflow horizontal a 390 px, labe
 - **Capítulos:** `padding: 120px 0` (64 px mobile); encabezado centrado `.sc` + `h2` + `InkRule` (regla SVG que se dibuja).
 - **Placas:** `.plate` con borde `--gilt-hair`, `outline` interior `--gilt-faint` (`offset -7px`), dos rombos en esquinas opuestas (7×7, rotados 45°); hover/focus-within refuerza el outline y separa los rombos 2 px. Imágenes de producto en ventana con forma de arco (radio superior 46%), placeholder explícito con `BottleGlyph` + «Imagen pendiente» cuando no hay foto.
 - **Ledger:** filas con puntos guía (radial-gradient), item + nota, valor en Cormorant itálica `--gilt`; hover con tinte gilt 5%.
-- **Ediciones:** seis pociones individuales en placas enlazadas; chip con color aproximado de la poción (`--tint`) y motivo de botella propio.
+- **Inventario (capítulo IV):** las nueve piezas (individuales y sets) en placas con el mismo patrón de pestañas que `/catalogo`: Todas / Chicas / Medianas / Grandes / Kits, con contador `aria-live`; sin chips ni animación de entrada por ítem.
 - **Bookplate (club):** formulario cliente nombre + email, validación en español, errores en `--seal-ink`, `role="status"` + `aria-live="polite"`, Ex Libris con nombre en vivo y `Seal` de lacre propio (`--seal` + inicial `--on-seal`). Sin red ni storage: el mensaje aclara que el envío real está pendiente.
 - **Colofón:** regla, marca, nota tipográfica, links, año romano `MMXXVI`, nota PENDIENTE de legales/envíos/pagos.
 - **Catálogo** (`/catalogo`): 9 productos (7 individuales + 2 sets), filtro cliente Todas / Individuales / Sets; placas sin animación de entrada por ítem.
