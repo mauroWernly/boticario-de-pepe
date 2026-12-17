@@ -1,0 +1,147 @@
+- document:
+  - banner:
+    - link "Dark Academia, home":
+      - /url: "#top"
+      - text: Dark Academia
+    - navigation "Chapters":
+      - link "What it is":
+        - /url: "#ch1"
+      - link "Plates":
+        - /url: "#ch2"
+      - link "Who it's for":
+        - /url: "#ch3"
+      - link "Palettes":
+        - /url: "#ch4"
+    - link "Make it yours εü¼":
+      - /url: "#ch5"
+  - main:
+    - text: A field guide to Dark Academia
+    - heading "Make your site feel well read." [level=1]:
+      - text: Make your site feel
+      - emphasis: well read.
+    - paragraph: Deep colors, thin gold lines, old serif type and a bit of candlelight. It's the look of a private library after closing time, and it works on a website better than you'd think.
+    - link "Read chapter one εü¼":
+      - /url: "#ch1"
+    - link "Pick a palette":
+      - /url: "#ch4"
+    - paragraph: Five palettesΓùåOne gold inkΓùåZero shiny gradients
+    - img "An arched window over a bookshelf with a candle, an hourglass and an inkwell":
+      - button "Gilt"
+      - button "Serif type"
+      - button "Plates"
+      - button "Chapters"
+      - button "Colophon"
+      - button "Wax seal"
+    - text: Plate I ┬╖ The shelf
+    - paragraph: Each book on the shelf is one piece of the style. Click one to pull it out.
+    - text: Chapter I
+    - heading "A library after dark" [level=2]:
+      - text: A library after
+      - emphasis: dark
+    - paragraph:
+      - text: Dark Academia started on Tumblr around 2014. People who loved campus novels like
+      - emphasis: The Secret History
+      - text: "began posting old libraries, wool coats, candlelit desks and stacks of worn books. It turned into a whole mood: a little moody, a little romantic, and completely obsessed with reading."
+      - superscript: "1"
+    - paragraph: On a website, that mood becomes something pretty specific. Dark backgrounds that feel like cloth book covers. One gold color for the fine lines and frames. Big old-fashioned serif headlines. And a layout built like a real book, with chapters, framed pictures and a little printer's note at the very end.
+    - paragraph:
+      - text: Get it right and your site stops looking like a template. It looks like something somebody bound by hand.
+      - superscript: "2"
+    - complementary:
+      - paragraph: 1The colors alone don't make the look. The book structure does most of the heavy lifting.
+      - paragraph: 2The gold always stays flat. The second it gets shiny, the whole thing looks cheap.
+      - paragraph: 3Everything on this page uses the same small set of colors. Try the palette switch and watch it all change together.
+    - text: Chapter II
+    - heading "Four things doing all the work" [level=2]:
+      - text: Four things doing all the
+      - emphasis: work
+    - article:
+      - text: Plate II ┬╖ The type
+      - heading "Old serif letters" [level=3]
+      - paragraph: Classic Garamond-style type, the kind printers used for hundreds of years. Small caps for labels, and one big fancy letter to start the story.
+    - article:
+      - text: Plate III ┬╖ The ink
+      - heading "One gold, used sparingly" [level=3]:
+        - text: One gold, used
+        - emphasis: sparingly
+      - paragraph: Gold does the lines, frames and big titles. Your reading text stays a soft ivory so it's easy on the eyes.
+    - article:
+      - text: Plate IV ┬╖ The frames
+      - heading "Thin double lines" [level=3]
+      - paragraph: Cards get framed like pictures in an old book, with tiny diamonds on the corners. Hover one and watch them shift.
+    - article:
+      - text: Plate V ┬╖ The motion
+      - heading "Moves like ink, never like a toy" [level=3]
+      - paragraph: Lines draw themselves in, titles rise gently into place and then everything holds still. Nothing bounces, nothing blinks.
+      - button "εÇ╕ Draw it again"
+    - text: Chapter III
+    - heading "Who it's for" [level=2]:
+      - text: Who it's
+      - emphasis: for
+    - text: The ledger How well it fits Bookshops and publishers Honestly, it was made for you. a natural home Candle, tea and perfume shops Anything you'd want to smell or sip slowly. a lovely match Writers, scholars and blogs Long reads feel right at home here. a lovely match Venues, events and cocktail bars Especially the ones with dim lighting. a good fit Anyone after a moody, well-read feel If it already sounds like you, it is. always A fair warning
+    - heading "Maybe skip it if" [level=3]
+    - list:
+      - listitem: ΓÇá Your brand is bright, playful or super techy
+      - listitem: ΓÇá People expect a fast, minimal app
+      - listitem: ΓÇá Every screen is packed with buttons and controls
+    - text: Chapter IV
+    - heading "Pick your hour" [level=2]:
+      - text: Pick your
+      - emphasis: hour
+    - button "εûÄ Velvet Hour Deep plum and soft teal. Like a jazz bar hidden inside a library. Now reading" [pressed]:
+      - text: εûÄ
+      - heading "Velvet Hour" [level=3]
+      - paragraph: Deep plum and soft teal. Like a jazz bar hidden inside a library.
+      - text: Now reading
+    - button "ε¥ÿ Library Green The classic. Green-black walls and old gold. Now reading":
+      - text: ε¥ÿ
+      - heading "Library Green" [level=3]
+      - paragraph: The classic. Green-black walls and old gold.
+      - text: Now reading
+    - button "εºÇ Oxblood Study Warm red-brown. Leather chairs and a fire going. Now reading":
+      - text: εºÇ
+      - heading "Oxblood Study" [level=3]
+      - paragraph: Warm red-brown. Leather chairs and a fire going.
+      - text: Now reading
+    - button "εåÜ Fog Platform Cool grey and gaslight. An old train station in the rain. Now reading":
+      - text: εåÜ
+      - heading "Fog Platform" [level=3]
+      - paragraph: Cool grey and gaslight. An old train station in the rain.
+      - text: Now reading
+    - button "ε¡║ Parchment The light version. Dark ink on old paper. Now reading":
+      - text: ε¡║
+      - heading "Parchment" [level=3]
+      - paragraph: The light version. Dark ink on old paper.
+      - text: Now reading
+    - text: Chapter V
+    - heading "Every good book has an owner" [level=2]:
+      - text: Every good book has an
+      - emphasis: owner
+    - paragraph: Old books had a little label inside the cover saying who they belonged to. Type your name and stamp it. Even the forms in this style get a bit of ceremony.
+    - text: Your name
+    - textbox "Your name":
+      - /placeholder: Type your name here
+    - button "Stamp it εÿä"
+    - text: Ex Libris from the library of Your Name
+  - contentinfo:
+    - link "Dark Academia":
+      - /url: "#top"
+    - paragraph: Set in Cormorant Garamond and EB Garamond. Printed in your browser.
+    - navigation "Colophon":
+      - link "What it is":
+        - /url: "#ch1"
+      - link "Plates":
+        - /url: "#ch2"
+      - link "Who it's for":
+        - /url: "#ch3"
+      - link "Palettes":
+        - /url: "#ch4"
+    - paragraph: A Skills UI field guide ┬╖ MMXXVI
+  - group "Color palette":
+    - text: Palette
+    - button "Velvet Hour" [pressed]
+    - button "Library Green"
+    - button "Oxblood Study"
+    - button "Fog Platform"
+    - button "Parchment"
+    - text: Velvet Hour

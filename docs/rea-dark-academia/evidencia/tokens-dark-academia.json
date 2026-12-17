@@ -1,0 +1,109 @@
+{
+  "fuente": {
+    "url": "https://skillsui.app/previews/dark-academia.html",
+    "paginaComercial": "https://skillsui.app/skills/dark-academia",
+    "metodo": "REA 7.2.0 (capture_browser_scenario / CLI capture-browser-scenario, Playwright + Chrome instalado, headless)",
+    "fecha": "2026-12-17",
+    "nota": "Preview público. Los archivos pagos SKILL.md / DESIGN.md de skillsui.app NO fueron accedidos."
+  },
+  "evidencia": {
+    "desktop": "ev_b307aaa1ee313eaf3d5223a1766aa95fd25674fa6706066736f17f03280aa443",
+    "mobile": "ev_25b0b1d1f349052a4d93db2fe412fe5d3134598be9a229f70c8eb370e145b778"
+  },
+  "fuentes": {
+    "display": "Cormorant Garamond (Google Fonts, pesos 500/600 + italic 500)",
+    "body": "EB Garamond (Google Fonts, pesos 400/500 + italic 400)",
+    "iconosPreview": "@phosphor-icons/web 2.1.1 (light) vía unpkg; en el proyecto usar lucide-react ya instalado"
+  },
+  "paletas": {
+    "velvet": {
+      "nombre": "Velvet Hour",
+      "ground": "#1D1B2C",
+      "surface": "#27253A",
+      "ink": "#EADBB8",
+      "ink2": "#A8A1B9",
+      "gilt": "#D2B47A",
+      "accent": "#5E9A98",
+      "accentInk": "#7FB5B2",
+      "onAccent": "#1D1B2C"
+    },
+    "green": {
+      "nombre": "Library Green",
+      "ground": "#111A15",
+      "surface": "#18241D",
+      "ink": "#E8DCC0",
+      "ink2": "#A89D84",
+      "gilt": "#C49A58",
+      "accent": "#9E3B32",
+      "accentInk": "#D2685A",
+      "onAccent": "#E8DCC0"
+    },
+    "oxblood": {
+      "nombre": "Oxblood Study",
+      "ground": "#1C1412",
+      "surface": "#281B17",
+      "ink": "#EBDCC5",
+      "ink2": "#AE9A85",
+      "gilt": "#C9A062",
+      "accent": "#A8402F",
+      "accentInk": "#D97257",
+      "onAccent": "#EBDCC5"
+    },
+    "fog": {
+      "nombre": "Fog Platform",
+      "ground": "#191D21",
+      "surface": "#22282D",
+      "ink": "#E5E1D7",
+      "ink2": "#9CA3A8",
+      "gilt": "#C9A15E",
+      "accent": "#A3473A",
+      "accentInk": "#D46E5E",
+      "onAccent": "#E5E1D7"
+    },
+    "parchment": {
+      "nombre": "Parchment",
+      "ground": "#EDE3CF",
+      "surface": "#F5EEDF",
+      "ink": "#2A1E16",
+      "ink2": "#5C4A3B",
+      "gilt": "#7E5F28",
+      "accent": "#8A2A22",
+      "accentInk": "#8A2A22",
+      "onAccent": "#F5EEDF"
+    }
+  },
+  "derivados": {
+    "giltHair": "color-mix(in srgb, var(--gilt) 55%, transparent)",
+    "giltFaint": "color-mix(in srgb, var(--gilt) 18%, transparent)",
+    "easeInk": "cubic-bezier(.45, 0, .2, 1)",
+    "easeSettle": "cubic-bezier(.2, .7, .2, 1)",
+    "padXDesktop": "64px",
+    "padXMobile": "22px",
+    "wrapMax": "1160px"
+  },
+  "tipografia": {
+    "body": { "desktop": "19px / 1.6", "mobile": "18px / 1.6" },
+    "sc": "17px, font-variant-caps: all-small-caps, letter-spacing .14em, weight 500",
+    "h1": { "desktop": "88px / .98, letter-spacing -.005em", "mobile": "54px" },
+    "h2": { "desktop": "64px / 1.02", "mobile": "42px" },
+    "h3": { "placa": "32px / 1.08", "mobilePlaca": "mismo 32px (sin override)" },
+    "lede": { "desktop": "21px italic / 1.55", "mobile": "19px" },
+    "prose": { "desktop": "20px", "mobile": "18px" }
+  },
+  "espaciado": {
+    "mastHeight": "76px (64px mobile)",
+    "sectionChPadding": "120px 0 (64px 0 mobile)",
+    "chHeadMarginBottom": "64px (40px mobile)",
+    "heroInMinHeight": "528px; padding-top 22px; padding-bottom 76px (mobile: min-height 0, pt 40, pb 56)",
+    "btn": "height 50px; padding 0 30px; small caps 18px; letter-spacing .14em (mast: 42px / 0 22px / 16px)",
+    "platePadding": "36px 34px (28px 24px mobile)",
+    "grainOpacity": ".07 overlay (parchment .09 multiply)"
+  },
+  "notas": [
+    "Radios: 0 en botones, placas e inputs; solo roundel, chips de paleta y sello son circulares.",
+    "Foco visible: outline 1px solid var(--gilt); outline-offset 3px.",
+    "Motion: draw de reglas 1.2s–1.6s, reveal 0.8s, wordIn 0.7s con stagger 60ms, placa clip-path 0.6s con stagger 90ms.",
+    "prefers-reduced-motion: desactiva animaciones/transiciones y muestra estados finales.",
+    "Partículas: el preview NO usa partículas; el brief del cliente pide partículas en movimiento como excepción deliberada solo en hero."
+  ]
+}
