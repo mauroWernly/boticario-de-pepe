@@ -13,13 +13,13 @@ test("flujo catálogo → ficha → carrito → checkout de demostración", asyn
 
   // Filtro local
   const cards = page.locator("article.product-plate");
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   await page.getByRole("button", { name: "Sets" }).click();
   await expect(cards).toHaveCount(2);
   await page.getByRole("button", { name: "Individuales" }).click();
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
   await page.getByRole("button", { name: "Todas" }).click();
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
 
   // Ficha de producto
   await page

@@ -1,8 +1,12 @@
 import type { StaticImageData } from "next/image";
 
+import elixirBathblood from "@/components/media/products/set/elixir-bathblood.jpg";
+import setOfMany from "@/components/media/products/set/set-of-many.jpg";
 import beetleJuice from "@/components/media/products/single/beetleJuice.jpg";
 import boneRejuvenation from "@/components/media/products/single/boneRejuvenation.jpg";
+import deadlyNightshade from "@/components/media/products/single/DeadlyNightshade.jpg";
 import dragonBreath from "@/components/media/products/single/DragonBreath.jpg";
+import divineBeastBlood from "@/components/media/products/single/UnicornBlood.jpg";
 import fenixAshes from "@/components/media/products/single/fenixAshes.jpeg";
 import lovePotion from "@/components/media/products/single/lovePotion.jpg";
 import moonDust from "@/components/media/products/single/moonDust.jpg";
@@ -117,8 +121,22 @@ export const products: Product[] = [
     category: "single",
     description:
       "Una fórmula inspirada en las plantas prohibidas y los antiguos jardines venenosos. Oscura, enigmática y silenciosamente peligrosa. Para quienes encuentran belleza en lo desconocido.",
-    image: null,
+    image: deadlyNightshade,
     accent: "#7c6a9e",
+    labelPending: true,
+  },
+  {
+    slug: "divine-beast-blood",
+    name: "Divine Beast Blood",
+    collection: "The Mythical Collection",
+    price: 20000,
+    size: "grande",
+    category: "single",
+    description: null,
+    image: divineBeastBlood,
+    accent: "#5f7fa8",
+    labelPending: true,
+    descriptionPending: true,
   },
   {
     slug: "elixir-bathblood",
@@ -128,8 +146,9 @@ export const products: Product[] = [
     size: "set",
     category: "set",
     description: null,
-    image: null,
+    image: elixirBathblood,
     accent: "#8c9bb8",
+    labelPending: true,
     descriptionPending: true,
     workInProgress: true,
   },
@@ -141,8 +160,9 @@ export const products: Product[] = [
     size: "set",
     category: "set",
     description: null,
-    image: null,
+    image: setOfMany,
     accent: "#b8927c",
+    labelPending: true,
     descriptionPending: true,
     workInProgress: true,
   },
@@ -155,7 +175,7 @@ export function getProduct(slug: string): Product | undefined {
 /** Pieza destacada del capítulo II de la home. */
 export const featuredProduct = getProduct("dragons-breath") as Product;
 
-/** Sets reales confirmados (van con placeholder de imagen). */
+/** Sets reales confirmados. */
 export const homeSets: Product[] = products.filter(
   (product) => product.category === "set",
 );

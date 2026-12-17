@@ -83,7 +83,7 @@ test.describe("home — El Boticario de Pepe", () => {
 
     const cases: Array<[string, number]> = [
       ["Medianas", 3],
-      ["Grandes", 3],
+      ["Grandes", 4],
       ["Kits", 2],
       ["Pequeñas", 1],
     ];
@@ -107,6 +107,10 @@ test.describe("home — El Boticario de Pepe", () => {
 
     await tabs.filter({ hasText: "Medianas" }).click();
     await expect(section.getByRole("heading", { name: "Moon Dust" })).toBeVisible();
+    await tabs.filter({ hasText: "Grandes" }).click();
+    await expect(
+      section.getByRole("heading", { name: "Divine Beast Blood" }),
+    ).toBeVisible();
     await tabs.filter({ hasText: "Kits" }).click();
     await expect(
       section.getByRole("heading", { name: "Elixir Bathblood" }),

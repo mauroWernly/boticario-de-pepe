@@ -12,7 +12,7 @@ import { getProduct, products } from "@/lib/products";
 type Params = { slug: string };
 
 /**
- * Sólo existen las fichas del catálogo: se prerenderizan los 9 slugs y
+ * Sólo existen las fichas del catálogo: se prerenderizan los 10 slugs y
  * cualquier otro llama a notFound(). Con `cacheComponents` no se puede usar
  * `dynamicParams = false`; el shell se streamea y Next responde 200 con
  * `noindex` en lugar de 404 (ver docs de notFound + cacheComponents).
