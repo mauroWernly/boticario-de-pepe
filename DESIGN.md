@@ -6,7 +6,8 @@
 
 **Dirección:** Dark Academia reconstruida como libro encuadernado (frontispicio, capítulos I–V, placas, ledger, colofón). Referencia funcional en `docs/rea-dark-academia/INSTRUCCIONES-ecommerce-pociones.md`; **no** se copian textos, ilustraciones ni código del preview.
 
-- **Marca:** El Boticario de Pepe. Tagline: «Creaciones para quienes aún creen en lo imposible.» Emblema: `src/components/media/70-seere-sigilo-ars-goetia.svg.webp` (raster negro sobre blanco) teñido con CSS (`filter` + `mix-blend-mode: screen`) dentro de un roundel de doble aro; el archivo original no se modifica.
+- **Marca:** El Boticario de Pepe. Tagline: «Creaciones para quienes aún creen en lo imposible.» Emblema: sigilo de Seere en `src/components/media/seere-sigil-dark.svg` (oro `#e9d9b0` sobre transparente, para fondos oscuros); el propio sigilo trae sus aros, sin roundel CSS adicional. Variantes: `seere-sigil.svg` (oscuro para fondos claros) y `seere-sigil.png` (2000×2000, fuente de los iconos).
+- **Favicon e iconos:** `src/app/icon.svg` (sigilo claro sobre fondo `#14110f`), `src/app/favicon.ico` (16/32/48) y `src/app/apple-icon.png` (180×180), generados desde el sigilo.
 - **Paleta fija — Velvet Hour** (sin selector de paletas; tema oscuro único, no se usa `.dark`):
   - `--ground #1D1B2C`, `--surface #27253A`, `--ink #EADBB8`, `--ink-2 #A8A1B9`, `--gilt #D2B47A`, `--seal #5E9A98`, `--seal-ink #7FB5B2`, `--on-seal #1D1B2C`.
   - Derivados: `--gilt-hair` (55% gilt), `--gilt-faint` (18% gilt).
@@ -38,7 +39,8 @@ Sí se respetan: foco visible, contraste, sin overflow horizontal a 390 px, labe
 - **Capítulos:** `padding: 120px 0` (64 px mobile); encabezado centrado `.sc` + `h2` + `InkRule` (regla SVG que se dibuja).
 - **Placas:** `.plate` con borde `--gilt-hair`, `outline` interior `--gilt-faint` (`offset -7px`), dos rombos en esquinas opuestas (7×7, rotados 45°); hover/focus-within refuerza el outline y separa los rombos 2 px. Imágenes de producto en ventana con forma de arco (radio superior 46%), placeholder explícito con `BottleGlyph` + «Imagen pendiente» cuando no hay foto.
 - **Ledger:** filas con puntos guía (radial-gradient), item + nota, valor en Cormorant itálica `--gilt`; hover con tinte gilt 5%.
-- **Inventario (capítulo IV):** las nueve piezas (individuales y sets) en placas con el mismo patrón de pestañas que `/catalogo`: Todas / Chicas / Medianas / Grandes / Kits, con contador `aria-live`; sin chips ni animación de entrada por ítem.
+- **Capítulo II (home):** placa alta con Dragon's Breath (grande), Phoenix Ashes (chica) y Moon Dust (mediana); debajo, placa ancha a medida con CTA «Cómo encargar».
+- **Inventario (capítulo IV):** las nueve piezas (individuales y sets) en placas con el mismo patrón de pestañas que `/catalogo`: Pequeñas / Medianas / Grandes / Kits, con contador `aria-live`; inicia en Pequeñas (siempre hay una pestaña activa) y no usa chips ni animación de entrada por ítem.
 - **Bookplate (club):** formulario cliente nombre + email, validación en español, errores en `--seal-ink`, `role="status"` + `aria-live="polite"`, Ex Libris con nombre en vivo y `Seal` de lacre propio (`--seal` + inicial `--on-seal`). Sin red ni storage: el mensaje aclara que el envío real está pendiente.
 - **Colofón:** regla, marca, nota tipográfica, links, año romano `MMXXVI`, nota PENDIENTE de legales/envíos/pagos.
 - **Catálogo** (`/catalogo`): 9 productos (7 individuales + 2 sets), filtro cliente Todas / Individuales / Sets; placas sin animación de entrada por ítem.

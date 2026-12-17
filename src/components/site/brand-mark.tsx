@@ -1,20 +1,24 @@
 import Image from "next/image";
 
-import emblem from "@/components/media/70-seere-sigilo-ars-goetia.svg.webp";
+import sigil from "@/components/media/seere-sigil-dark.svg";
 
 /**
- * Emblema de la botica dentro de un roundel con doble aro.
- * El original es un webp negro sobre blanco: se invierte y tiñe con CSS
- * (`mix-blend-mode: screen`) sin tocar el archivo.
+ * Emblema de la botica: el sigilo de Seere en su variante clara
+ * (`seere-sigil-dark.svg`, oro sobre transparente) para fondos oscuros.
+ * El propio sigilo ya trae sus aros, así que no lleva marco CSS extra.
  */
-export function BrandMark() {
+export function BrandMark({ className }: { className?: string }) {
   return (
-    <span className="brand-mark" aria-hidden="true">
+    <span
+      className={`brand-mark${className ? ` ${className}` : ""}`}
+      aria-hidden="true"
+    >
       <Image
-        src={emblem}
+        src={sigil}
         alt=""
-        width={32}
-        height={32}
+        width={76}
+        height={76}
+        unoptimized
         className="brand-emblem"
       />
     </span>

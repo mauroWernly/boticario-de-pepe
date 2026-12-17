@@ -6,31 +6,30 @@ import { ProductCard } from "@/components/shop/product-card";
 import { SectionHead } from "@/components/site/section-head";
 import { products, type Product } from "@/lib/products";
 
-type InventoryFilter = "all" | "pequena" | "mediana" | "grande" | "kit";
+type InventoryFilter = "pequena" | "mediana" | "grande" | "kit";
 
 const FILTERS: Array<{ id: InventoryFilter; label: string }> = [
-  { id: "all", label: "Todas" },
-  { id: "pequena", label: "Chicas" },
+  { id: "pequena", label: "Pequeñas" },
   { id: "mediana", label: "Medianas" },
   { id: "grande", label: "Grandes" },
   { id: "kit", label: "Kits" },
 ];
 
 function matchesFilter(product: Product, filter: InventoryFilter): boolean {
-  if (filter === "all") return true;
   if (filter === "kit") return product.category === "set";
   const size = filter === "pequena" ? "pequeña" : filter;
   return product.category === "single" && product.size === size;
 }
 
 /**
- * Capítulo IV — El inventario: las nueve piezas de la botica agrupadas por
- * tamaño y formato (chicas, medianas, grandes y kits), con el mismo filtro
- * de pestañas que /catalogo. Las placas no usan reveal por clip-path: al
- * cambiar de pestaña se remontan y deben quedar visibles de inmediato.
+ * Capítulo IV — El inventario: las piezas de la botica agrupadas por tamaño y
+ * formato (pequeñas, medianas, grandes y kits), con el mismo filtro de
+ * pestañas que /catalogo. Inicia en «Pequeñas» para que siempre haya una
+ * pestaña activa. Las placas no usan reveal por clip-path: al cambiar de
+ * pestaña se remontan y deben quedar visibles de inmediato.
  */
 export function Inventory() {
-  const [filter, setFilter] = useState<InventoryFilter>("all");
+  const [filter, setFilter] = useState<InventoryFilter>("pequena");
   const visible = products.filter((product) => matchesFilter(product, filter));
 
   return (

@@ -36,7 +36,7 @@ test.describe("home — El Boticario de Pepe", () => {
     expect(errors).toEqual([]);
   });
 
-  test("Capítulo II muestra una poción mediana, una chica y una grande", async ({
+  test("Capítulo II muestra una poción grande, una chica y una mediana", async ({
     page,
   }) => {
     await page.goto("/");
@@ -49,15 +49,16 @@ test.describe("home — El Boticario de Pepe", () => {
       section.getByRole("heading", { name: "Phoenix Ashes" }),
     ).toBeVisible();
     await expect(
-      section.getByRole("heading", { name: "Love Potion" }),
+      section.getByRole("heading", { name: "Moon Dust" }),
     ).toBeVisible();
-    await expect(section.getByText("Poción mediana")).toBeVisible();
-    await expect(section.getByText("Poción pequeña")).toBeVisible();
     await expect(section.getByText("Poción grande")).toBeVisible();
+    await expect(section.getByText("Poción pequeña")).toBeVisible();
+    await expect(section.getByText("Poción mediana")).toBeVisible();
     await expect(section.locator(".product-plate").first()).toHaveClass(/tall/);
+    await expect(section.locator(".wide-plate")).toContainText("A medida");
   });
 
-  test("Capítulo IV — El inventario filtra por tamaño y kits", async ({
+  test("Capítulo IV — El inventario inicia en Pequeñas y filtra por tamaño y kits", async ({
     page,
   }) => {
     await page.goto("/");
@@ -65,32 +66,47 @@ test.describe("home — El Boticario de Pepe", () => {
     await expect(section.locator("h2")).toContainText("estante");
 
     const tabs = section.locator(".filter-btn");
-    await expect(tabs).toHaveCount(5);
+    await expect(tabs).toHaveCount(4);
+    for (const label of ["Pequeñas", "Medianas", "Grandes", "Kits"]) {
+      await expect(tabs.filter({ hasText: label })).toBeVisible();
+    }
     const cards = section.locator(".product-plate");
     const count = section.locator(".filter-count");
 
-    await expect(cards).toHaveCount(9);
-    await expect(count).toContainText("9 piezas");
+    // Estado inicial: Pequeñas activa y una sola pieza visible.
+    await expect(
+      tabs.filter({ hasText: "Pequeñas" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(cards).toHaveCount(1);
+    await expect(section.getByRole("heading", { name: "Phoenix Ashes" })).toBeVisible();
+    await expect(count).toContainText("1 pieza");
 
     const cases: Array<[string, number]> = [
-      ["Chicas", 1],
-      ["Medianas", 4],
-      ["Grandes", 2],
+      ["Medianas", 3],
+      ["Grandes", 3],
       ["Kits", 2],
-      ["Todas", 9],
+      ["Pequeñas", 1],
     ];
     for (const [label, expected] of cases) {
       const tab = tabs.filter({ hasText: label });
       await tab.click();
       await expect(tab).toHaveAttribute("aria-pressed", "true");
+      await expect(tabs.filter({ hasText: label })).toBeVisible();
+      await expect(
+        tabs.evaluateAll((nodes) =>
+          nodes
+            .filter((node) => node.getAttribute("aria-pressed") === "true")
+            .map((node) => node.textContent),
+        ),
+      ).resolves.toEqual([label]);
       await expect(cards).toHaveCount(expected);
       await expect(count).toContainText(
         `${expected} ${expected === 1 ? "pieza" : "piezas"}`,
       );
     }
 
-    await tabs.filter({ hasText: "Chicas" }).click();
-    await expect(section.getByRole("heading", { name: "Phoenix Ashes" })).toBeVisible();
+    await tabs.filter({ hasText: "Medianas" }).click();
+    await expect(section.getByRole("heading", { name: "Moon Dust" })).toBeVisible();
     await tabs.filter({ hasText: "Kits" }).click();
     await expect(
       section.getByRole("heading", { name: "Elixir Bathblood" }),

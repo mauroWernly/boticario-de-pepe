@@ -148,9 +148,7 @@ export function BookplateForm() {
         style={{ "--i": 1 } as CSSProperties}
       >
         <span className="sc">Ex Libris</span>
-        <div className="bookplate-mark" aria-hidden="true">
-          <BrandMark />
-        </div>
+        <BrandMark className="bookplate-mark" />
         <span className="from">Este ejemplar pertenece a</span>
         <p className="bp-name">
           {displayName ? displayName : <span className="ph">Tu nombre</span>}

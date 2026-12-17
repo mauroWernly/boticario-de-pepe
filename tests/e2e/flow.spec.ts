@@ -30,7 +30,7 @@ test("flujo catálogo → ficha → carrito → checkout de demostración", asyn
   await expect(
     page.getByRole("heading", { level: 1, name: "Dragon's Breath" }),
   ).toBeVisible();
-  await expect(page.getByText("$15.000").first()).toBeVisible();
+  await expect(page.getByText("$20.000").first()).toBeVisible();
 
   // Agregar al carrito abre la hoja lateral
   await page

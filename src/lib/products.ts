@@ -86,8 +86,8 @@ export const products: Product[] = [
     slug: "dragons-breath",
     name: "Dragon's Breath",
     collection: "The Mythical Collection",
-    price: 15000,
-    size: "mediana",
+    price: 20000,
+    size: "grande",
     category: "single",
     description:
       "Una esencia imaginaria extraída de las profundidades de antiguas leyendas. Intensa, misteriosa y llena de carácter. Para quienes nunca han dejado de creer en los dragones.",
@@ -167,7 +167,7 @@ export const homeSets: Product[] = products.filter(
 export const homeShowcase: Product[] = [
   getProduct("dragons-breath"),
   getProduct("phoenix-ashes"),
-  getProduct("love-potion"),
+  getProduct("moon-dust"),
 ].filter((product): product is Product => Boolean(product));
 
 export const singles: Product[] = products.filter(

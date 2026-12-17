@@ -7,8 +7,8 @@ import { SectionHead } from "@/components/site/section-head";
 import { homeShowcase } from "@/lib/products";
 
 /**
- * Capítulo II — El catálogo de la home: una poción mediana como placa alta
- * (Dragon's Breath), una chica (Phoenix Ashes) y una grande (Love Potion),
+ * Capítulo II — El catálogo de la home: una poción grande como placa alta
+ * (Dragon's Breath), una chica (Phoenix Ashes) y una mediana (Moon Dust),
  * más 1 placa ancha para pedidos a medida. Sin partículas.
  */
 export function ProductPlates() {
