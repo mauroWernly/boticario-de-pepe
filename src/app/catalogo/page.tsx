@@ -8,7 +8,7 @@ import { InkRule } from "@/components/site/ink-rule";
 export const metadata: Metadata = {
   title: "El catálogo",
   description:
-    "Diez piezas de El Boticario de Pepe: pociones decorativas individuales y sets en preparación, con precios en pesos argentinos.",
+    "Diecisiete piezas de El Boticario de Pepe: pociones decorativas individuales y sets en preparación, con precios en pesos argentinos.",
 };
 
 export default function CatalogPage() {
@@ -31,7 +31,7 @@ export default function CatalogPage() {
             </h1>
             <InkRule className="center" />
             <p className="lede" style={{ marginTop: "22px" }}>
-              Diez creaciones entre pociones individuales y sets en
+              Diecisiete creaciones entre pociones individuales y sets en
               preparación. Cada frasco se arma de a uno; los precios están en
               pesos argentinos.
             </p>

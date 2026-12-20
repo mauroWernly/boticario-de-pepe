@@ -39,8 +39,8 @@ Los E2E levantan `npm run start -- -p 3210` (si `CI=1` no reutilizan un server p
 | Ruta | Contenido |
 |---|---|
 | `/` | Masthead, hero (frontispicio con partículas y SVG propio del gabinete), guardas, capítulos I–V (manifiesto, catálogo en placas con una poción chica, una mediana y una grande, ledger, inventario filtrable, club con bookplate) y colofón |
-| `/catalogo` | Los 10 productos en placas con filtro cliente Todas / Individuales / Sets |
-| `/catalogo/[slug]` | Ficha de producto con precio, descripción, ficha técnica (PENDIENTE en materiales/medidas/stock) y agregar al carrito; `generateStaticParams` para los 10 slugs |
+| `/catalogo` | Los 17 productos en placas con filtro cliente Todas / Individuales / Sets |
+| `/catalogo/[slug]` | Ficha de producto con precio, descripción, ficha técnica (PENDIENTE en materiales/medidas/stock) y agregar al carrito; `generateStaticParams` para los 17 slugs |
 | `/carrito` | Carrito completo con cantidades, quitar, subtotal y CTA a checkout |
 | `/checkout` | Checkout de demostración: valida datos, muestra resumen y confirma sin cobrar ni enviar nada |
 | 404 | `not-found.tsx` con la misma dirección de arte |
@@ -52,7 +52,7 @@ También hay un Sheet lateral de carrito (se abre desde la bolsa del masthead y 
 - `src/app/` — `layout.tsx` (Cormorant Garamond + EB Garamond, `CartProvider`, `Masthead`, `InkObserver`, `Colophon`, `CartSheet`), `globals.css` (tokens Velvet Hour, utilidades de imprenta, keyframes de tinta, reduced motion), `page.tsx`, `catalogo/`, `carrito/`, `checkout/`, `not-found.tsx`.
 - `src/components/site/` — masthead, hero, SVG propio del gabinete (`hero-cabinet.tsx`), `hero-dust.tsx` (partículas con reduced motion), guardas, reglas SVG, sello de lacre, capítulos de la home, bookplate, colofón.
 - `src/components/shop/` — `cart-provider.tsx`, `cart-sheet.tsx`, `product-card.tsx`, `product-media.tsx` (foto o placeholder con botella), `add-to-cart.tsx`, `qty-control.tsx`.
-- `src/lib/products.ts` — catálogo tipado de 10 productos reales; `src/lib/format.ts` — precios ARS (`$10.000`).
+- `src/lib/products.ts` — catálogo tipado de 17 productos reales; `src/lib/format.ts` — precios ARS (`$10.000`).
 - `tests/e2e/` — `smoke.spec.ts`, `home.spec.ts`, `flow.spec.ts`.
 - `docs/rea-dark-academia/` — brief de dirección de arte y evidencia REA; `DESIGN.md` — reglas vivas de diseño y motion.
 
@@ -61,13 +61,20 @@ También hay un Sheet lateral de carrito (se abre desde la bolsa del masthead y 
 | Pieza | Tipo | Colección | Precio | Imagen |
 |---|---|---|---|---|
 | Phoenix Ashes | individual, pequeña | The Legendary Collection | $10.000 | foto real¹ |
+| Vampire Blood | individual, pequeña | The Crimson Vow Collection | $10.000 | foto real¹ |
+| Divine Beast Blood (chica) | individual, pequeña | The Mythical Collection | $10.000 | foto real¹ (descripción pendiente) |
+| Basilisk Venom | individual, pequeña | The Mythical Collection | $10.000 | foto real¹ |
+| Pickled Eyeballs | individual, pequeña | The Curio Cabinet Collection | $10.000 | foto real¹ |
 | Moon Dust | individual, mediana | The Celestial Collection | $15.000 | foto real¹ |
 | Bone Rejuvenation | individual, mediana | The Forbidden Collection | $15.000 | foto real¹ |
 | Beetle Juice | individual, mediana | The Legendary Collection | $15.000 | foto real¹ |
+| Love Potion No. 034 | individual, mediana | The Crimson Vow Collection | $15.000 | foto real¹ |
+| Elixir of Life | individual, mediana | The Gilded Dawn Collection | $15.000 | foto real¹ |
+| Unfiltered Poison | individual, mediana | The Wicked Bloom Collection | $15.000 | foto real¹ |
 | Dragon's Breath | individual, grande | The Mythical Collection | $20.000 | foto real¹ |
 | Love Potion | individual, grande | The Fever Dream Collection | $20.000 | foto real¹ |
 | Deadly Nightshade | individual, grande | The Forbidden Collection | $20.000 | foto real¹ |
-| Divine Beast Blood | individual, grande | The Mythical Collection | $20.000 | foto real¹ (descripción pendiente) |
+| Divine Beast Blood (grande) | individual, grande | The Mythical Collection | $20.000 | foto real¹ (descripción pendiente) |
 | Elixir Bathblood | set (en preparación) | — | $35.000 | foto real¹ (descripción pendiente) |
 | Set of Many | set (en preparación) | — | $35.000 | foto real¹ (descripción pendiente) |
 
@@ -97,14 +104,14 @@ $env:CI="1"; npm run test:e2e
 
 ## Estado y PENDIENTES
 
-**Implementado y verificado**: home completa, catálogo con filtro, fichas de los 10 productos, carrito local y checkout de demostración; tests E2E de smoke, home (secciones, 390 px sin overflow horizontal, foco visible, reduced motion sin canvas) y flujo catálogo → ficha → agregar → persistencia → checkout → confirmación, más ficha inexistente.
+**Implementado y verificado**: home completa, catálogo con filtro, fichas de los 17 productos, carrito local y checkout de demostración; tests E2E de smoke, home (secciones, 390 px sin overflow horizontal, foco visible, reduced motion sin canvas) y flujo catálogo → ficha → agregar → persistencia → checkout → confirmación, más ficha inexistente.
 
 **Limitación conocida**: con `cacheComponents` + streaming, un slug inexistente llama a `notFound()` pero la respuesta puede ser HTTP 200 con `<meta name="robots" content="noindex">` (Next documenta que el status queda 200 si la respuesta ya empezó a streamear). El test acepta 200/404 y verifica la página de no encontrado y el `noindex`.
 
 **Pendientes de contenido/integración** (marcados en la UI donde corresponde):
 
 - Etiquetas de las fotos de producto: aún dicen «Moonlight Apothecary»; el intento de edición de imagen falló por credenciales, así que se usaron los archivos originales. Las fichas lo aclaran.
-- Descripciones de Divine Beast Blood, Elixir Bathblood y Set of Many.
+- Descripciones de Divine Beast Blood (grande y chica), Elixir Bathblood y Set of Many.
 - Materiales, medidas y stock de cada pieza.
 - Lista «lo que no vas a encontrar» del capítulo III.
 - Canal de contacto real para pedidos personalizados y destino del formulario del club (hoy solo sesión local, sin red).

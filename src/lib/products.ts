@@ -2,14 +2,21 @@ import type { StaticImageData } from "next/image";
 
 import elixirBathblood from "@/components/media/products/set/elixir-bathblood.jpg";
 import setOfMany from "@/components/media/products/set/set-of-many.jpg";
+import basiliskVenom from "@/components/media/products/single/basiliskVenom.jpg";
 import beetleJuice from "@/components/media/products/single/beetleJuice.jpg";
 import boneRejuvenation from "@/components/media/products/single/boneRejuvenation.jpg";
 import deadlyNightshade from "@/components/media/products/single/DeadlyNightshade.jpg";
+import divineBeastBloodPequena from "@/components/media/products/single/divineBeastBloodPequena.jpg";
 import dragonBreath from "@/components/media/products/single/DragonBreath.jpg";
+import elixirOfLife from "@/components/media/products/single/elixirOfLife.jpg";
 import divineBeastBlood from "@/components/media/products/single/UnicornBlood.jpg";
 import fenixAshes from "@/components/media/products/single/fenixAshes.jpeg";
 import lovePotion from "@/components/media/products/single/lovePotion.jpg";
+import lovePotion034 from "@/components/media/products/single/lovePotion034.jpg";
 import moonDust from "@/components/media/products/single/moonDust.jpg";
+import pickledEyeballs from "@/components/media/products/single/pickledEyeballs.jpg";
+import unfilteredPoison from "@/components/media/products/single/unfilteredPoison.jpg";
+import vampireBlood from "@/components/media/products/single/vampireBlood.jpg";
 
 export type ProductCategory = "single" | "set";
 export type ProductSize = "pequeña" | "mediana" | "grande" | "set";
@@ -45,6 +52,59 @@ export const products: Product[] = [
       "Cenizas de una criatura que nunca termina de desaparecer. Una evocación del renacimiento, la transformación y los nuevos comienzos. Para quienes siempre encuentran una forma de volver a empezar.",
     image: fenixAshes,
     accent: "#d9c7a3",
+    labelPending: true,
+  },
+  {
+    slug: "vampire-blood",
+    name: "Vampire Blood",
+    collection: "The Crimson Vow Collection",
+    price: 10000,
+    size: "pequeña",
+    category: "single",
+    description:
+      "Una poción rojo profundo con destellos que despiertan apenas se posa la luz. Inspirada en las leyendas sobre la noche y los pactos sellados lejos del sol, su color evoca la sed de eternidad, el misterio y la elegancia de lo que no se deja ver del todo. Para quienes encuentran belleza en lo nocturno y guardan secretos que merecen un frasco.",
+    image: vampireBlood,
+    accent: "#8e1f30",
+    labelPending: true,
+  },
+  {
+    // Misma pieza que la Divine Beast Blood grande, en tamaño pequeño.
+    slug: "divine-beast-blood-pequena",
+    name: "Divine Beast Blood",
+    collection: "The Mythical Collection",
+    price: 10000,
+    size: "pequeña",
+    category: "single",
+    description: null,
+    image: divineBeastBloodPequena,
+    accent: "#5f7fa8",
+    labelPending: true,
+    descriptionPending: true,
+  },
+  {
+    slug: "basilisk-venom",
+    name: "Basilisk Venom",
+    collection: "The Mythical Collection",
+    price: 10000,
+    size: "pequeña",
+    category: "single",
+    description:
+      "Una preparación ámbar oscuro, densa y de brillo inquietante, inspirada en el veneno que las leyendas atribuyen al basilisco. Su tono cálido y profundo evoca la mirada que paraliza, la paciencia de lo que se prepara en las sombras y la fascinación por aquello que conviene no tocar. Para quienes se acercan sin miedo a las criaturas nacidas para ser temidas.",
+    image: basiliskVenom,
+    accent: "#7d5326",
+    labelPending: true,
+  },
+  {
+    slug: "pickled-eyeballs",
+    name: "Pickled Eyeballs",
+    collection: "The Curio Cabinet Collection",
+    price: 10000,
+    size: "pequeña",
+    category: "single",
+    description:
+      "Una rareza de color rosado pálido y destellos tenues, digna de un gabinete de curiosidades olvidado. Inspirada en los frascos de conservas imposibles que prometen ojos en vinagre y fórmulas cien por ciento orgánicas, su encanto macabro invita a sonreír ante lo siniestro. Para quienes coleccionan pequeñas extrañezas y creen que lo raro también puede ser hermoso.",
+    image: pickledEyeballs,
+    accent: "#c79aa6",
     labelPending: true,
   },
   {
@@ -84,6 +144,45 @@ export const products: Product[] = [
       "Una preparación inspirada en los antiguos bestiarios y en las criaturas que habitan los rincones más secretos de la naturaleza. Su esencia evoca la transformación, la resistencia y la capacidad de encontrar belleza en lo extraño. Para quienes sienten fascinación por lo inusual y encuentran tesoros donde otros solo ven criaturas olvidadas.",
     image: beetleJuice,
     accent: "#b46a9e",
+    labelPending: true,
+  },
+  {
+    slug: "love-potion-no-034",
+    name: "Love Potion No. 034",
+    collection: "The Crimson Vow Collection",
+    price: 15000,
+    size: "mediana",
+    category: "single",
+    description:
+      "Una poción de color rubí profundo, inspirada en los juramentos susurrados y en los afectos que arden despacio. Su brillo cálido evoca la atracción, la complicidad y esos encuentros que se recuerdan mucho después de que termina la noche. Para quienes guardan sus promesas en frascos y creen que el corazón también sabe de alquimia.",
+    image: lovePotion034,
+    accent: "#c4457f",
+    labelPending: true,
+  },
+  {
+    slug: "elixir-of-life",
+    name: "Elixir of Life",
+    collection: "The Gilded Dawn Collection",
+    price: 15000,
+    size: "mediana",
+    category: "single",
+    description:
+      "Un elixir dorado como la primera luz de la mañana, inspirado en la búsqueda eterna de la juventud y en los comienzos que se renuevan. Su resplandor ámbar evoca la energía vital, la claridad y la promesa de un día distinto. Para quienes celebran cada amanecer como una segunda oportunidad.",
+    image: elixirOfLife,
+    accent: "#d8b45c",
+    labelPending: true,
+  },
+  {
+    slug: "unfiltered-poison",
+    name: "Unfiltered Poison",
+    collection: "The Wicked Bloom Collection",
+    price: 15000,
+    size: "mediana",
+    category: "single",
+    description:
+      "Una poción verde bosque de brillo inquietante, inspirada en los jardines prohibidos y en las advertencias que crecen entre las flores. La calavera de su etiqueta no pide permiso: evoca lo punzante, lo prohibido y la belleza que no se deja domesticar. Para quienes prefieren las historias con un dejo de peligro.",
+    image: unfilteredPoison,
+    accent: "#3f8068",
     labelPending: true,
   },
   {

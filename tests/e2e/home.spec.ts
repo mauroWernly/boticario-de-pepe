@@ -73,19 +73,19 @@ test.describe("home — El Boticario de Pepe", () => {
     const cards = section.locator(".product-plate");
     const count = section.locator(".filter-count");
 
-    // Estado inicial: Pequeñas activa y una sola pieza visible.
+    // Estado inicial: Pequeñas activa y cinco piezas visibles.
     await expect(
       tabs.filter({ hasText: "Pequeñas" }),
     ).toHaveAttribute("aria-pressed", "true");
-    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveCount(5);
     await expect(section.getByRole("heading", { name: "Phoenix Ashes" })).toBeVisible();
-    await expect(count).toContainText("1 pieza");
+    await expect(count).toContainText("5 piezas");
 
     const cases: Array<[string, number]> = [
-      ["Medianas", 3],
+      ["Medianas", 6],
       ["Grandes", 4],
       ["Kits", 2],
-      ["Pequeñas", 1],
+      ["Pequeñas", 5],
     ];
     for (const [label, expected] of cases) {
       const tab = tabs.filter({ hasText: label });
@@ -105,8 +105,31 @@ test.describe("home — El Boticario de Pepe", () => {
       );
     }
 
+    // El recorrido termina en Pequeñas: incluye las cuatro piezas nuevas.
+    await expect(
+      section.getByRole("heading", { name: "Vampire Blood" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Divine Beast Blood", exact: true }),
+    ).toHaveCount(1);
+    await expect(
+      section.getByRole("heading", { name: "Basilisk Venom" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Pickled Eyeballs" }),
+    ).toBeVisible();
+
     await tabs.filter({ hasText: "Medianas" }).click();
     await expect(section.getByRole("heading", { name: "Moon Dust" })).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Love Potion No. 034", exact: true }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Elixir of Life" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Unfiltered Poison" }),
+    ).toBeVisible();
     await tabs.filter({ hasText: "Grandes" }).click();
     await expect(
       section.getByRole("heading", { name: "Divine Beast Blood" }),
